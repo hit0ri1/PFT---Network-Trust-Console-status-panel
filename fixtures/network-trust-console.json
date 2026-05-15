@@ -1,0 +1,103 @@
+{
+  "console": "PFT Network Trust Console",
+  "mode": "read-only",
+  "sourceNote": "Fixture-backed presentation over shipped quality, maintainability, observability, and Dynamic UNL calibration evidence outputs.",
+  "rows": [
+    {
+      "subject": "validator-apac-02",
+      "scope": "Dynamic UNL candidate",
+      "type": "Validator",
+      "status": "trustworthy",
+      "evidenceInputs": [
+        "quality-evidence:v2026-05-12",
+        "observability-bundle:v2026-05-10",
+        "dynamic-unl-calibration:v2026-05-13"
+      ],
+      "reasonCodes": [
+        "QUALITY_CURRENT",
+        "OBSERVABILITY_HEALTHY",
+        "UNL_COMPATIBLE"
+      ],
+      "nextAction": "Keep visible in reviewer trust panel."
+    },
+    {
+      "subject": "validator-eu-west-07",
+      "scope": "Operator reliability row",
+      "type": "Validator",
+      "status": "watch",
+      "evidenceInputs": [
+        "operator-telemetry:v2026-04-17",
+        "restart-checkpoint:v2026-04-20",
+        "registry-decision-ledger:v2026-04-26"
+      ],
+      "reasonCodes": [
+        "RESTART_RECENT",
+        "TELEMETRY_COMPLETE",
+        "REVIEW_WINDOW_OPEN"
+      ],
+      "nextAction": "Schedule reviewer check before next registry refresh."
+    },
+    {
+      "subject": "artifact-maintainability-index",
+      "scope": "Public artifact evidence",
+      "type": "Artifact",
+      "status": "stale",
+      "evidenceInputs": [
+        "maintainability-index:v2026-05-06",
+        "mirror-integrity:v2026-04-10"
+      ],
+      "reasonCodes": [
+        "MIRROR_CHECK_AGED",
+        "REFRESH_REQUIRED"
+      ],
+      "nextAction": "Refresh evidence fixture before using in public trust summary."
+    },
+    {
+      "subject": "task-novelty-preflight",
+      "scope": "Task area reuse review",
+      "type": "Task area",
+      "status": "duplicate-risk",
+      "evidenceInputs": [
+        "task-novelty:v2026-04-13",
+        "reuse-compiler:v2026-04-14",
+        "coverage-review:v2026-04-11"
+      ],
+      "reasonCodes": [
+        "OVERLAP_WITH_REUSE_COMPILER",
+        "ARTIFACT_COVERAGE_DUPLICATE"
+      ],
+      "nextAction": "Ask reviewer to confirm whether the task area is novel or mergeable."
+    },
+    {
+      "subject": "validator-latam-04",
+      "scope": "Incident recovery evidence",
+      "type": "Validator",
+      "status": "blocked",
+      "evidenceInputs": [
+        "incident-root-cause:v2026-04-15",
+        "recovery-attribution:v2026-04-20"
+      ],
+      "reasonCodes": [
+        "MISSING_OBSERVABILITY_INPUT",
+        "RECOVERY_EVIDENCE_INCOMPLETE"
+      ],
+      "nextAction": "Do not mark trustworthy until observability evidence is attached."
+    },
+    {
+      "subject": "dynamic-unl-feedback-loop",
+      "scope": "Calibration output",
+      "type": "Task area",
+      "status": "manual-review",
+      "evidenceInputs": [
+        "dynamic-unl-feedback:v2026-05-13",
+        "compatibility-adapter:v2026-04-29",
+        "integration-harness:v2026-05-01"
+      ],
+      "reasonCodes": [
+        "CALIBRATION_BOUNDARY_UNCLEAR",
+        "REVIEWER_DECISION_REQUIRED"
+      ],
+      "nextAction": "Route to reviewer notes; this console does not resolve calibration ambiguity."
+    }
+  ]
+}

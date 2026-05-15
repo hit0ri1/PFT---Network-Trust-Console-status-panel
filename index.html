@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PFT Network Trust Console</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Public read-only reviewer surface</p>
+        <h1>Network Trust Console</h1>
+        <p class="lede">
+          Fixture-backed status panel for validator, artifact, and task-area trust review.
+          This console displays shipped evidence labels and reason codes only.
+        </p>
+      </div>
+      <aside class="mode-panel" aria-label="Console mode">
+        <span class="mode-label">Mode</span>
+        <strong>Read-only</strong>
+        <span>No scoring thresholds, routing, reward policy, or validator-state mutation.</span>
+      </aside>
+    </header>
+
+    <main>
+      <section class="summary-strip" aria-label="Status summary">
+        <div class="summary-card">
+          <span class="summary-value" id="row-count">0</span>
+          <span class="summary-label">fixture rows</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-value">6</span>
+          <span class="summary-label">trust states</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-value">0</span>
+          <span class="summary-label">write actions</span>
+        </div>
+      </section>
+
+      <section class="vocabulary" aria-labelledby="vocabulary-title">
+        <div>
+          <p class="eyebrow">Status vocabulary</p>
+          <h2 id="vocabulary-title">Reviewer decisions use a fixed public language</h2>
+        </div>
+        <div class="state-list" id="state-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="panel-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Fixture-backed evidence view</p>
+            <h2 id="panel-title">Representative network trust rows</h2>
+          </div>
+          <p class="panel-note">Source: <code>fixtures/network-trust-console.json</code></p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Subject</th>
+                <th scope="col">Type</th>
+                <th scope="col">Status</th>
+                <th scope="col">Evidence inputs</th>
+                <th scope="col">Reason codes</th>
+                <th scope="col">Next action</th>
+              </tr>
+            </thead>
+            <tbody id="trust-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Presentation layer only. Evidence values are loaded from static fixtures so public reviewers can inspect state without login.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
